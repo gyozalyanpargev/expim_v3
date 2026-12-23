@@ -1,23 +1,27 @@
-# Архитектура
+Архитектура и развитие решения
 
-```mermaid
-flowchart LR
- UI[Browser] --> API[FastAPI]
- API --> FIFO[FIFO analytics]
- FIFO --> DB[(SQLite)]
- Ozon[Ozon API adapter later] -.-> DB
- WB[Wildberries API adapter later] -.-> DB
-```
+Показать код
+Скачать диаграмму в формате SVG
 
-Entities: products (PK id), receipts (FK product), sales (FK product), marketplace_ids (FK product; differing marketplace IDs). Purchases create chronological cost-lots; sales consume oldest stock. Revenue, direct expenses and FIFO cost form profit and margin. Backdated events trigger full recalculation in this MVP.
+Модель данных и логика FIFO
 
-## Development to production
-- Adapters Ozon/WB: poll with cursor pagination, rate limits, retries/backoff and reconciliation.
-- Deduplicate by marketplace event ID; preserve raw versions and reprocess after retroactive correction.
-- 40-second report: EXPLAIN, index strategy, profiling, pre-aggregated data, incremental FIFO snapshots.
-- Stability: pytest + integration tests and migration tests in CI; backups and tested restore; rollback and independent reconciliation of financial totals.
-- AI: use for coding and architecture proposals, but independently validate calculations and tests.
-- Improvements: explicit returns and reversals; audit trail/RBAC; marketplace data-completeness reconciliation; historical cost snapshots and status handling.
+• Сущности: products (PK id), receipts (FK product), sales (FK product), marketplace_ids (FK product; маппинг разных артикулов/SKU одного товара на Ozon и Wildberries).
+• Партионный учёт (FIFO): поступления формируют хронологические закупочные партии; продажи списывают самые ранние доступные остатки. Выручка, прямые расходы (комиссия, логистика, реклама) и себестоимость FIFO формируют чистую прибыль и маржинальность.
+• Изменения задним числом: при добавлении или корректировке событий задним числом выполняется детерминированный хронологический пересчёт партий.
 
-## MVP limits
-No real API calls, returns, roles or versioned corrections. Integer rubles only for supplied dataset, production needs Decimal/kopecks and currencies. Same-day receipts are consumed before sales. Date filtering affects sales analytics; inventory always reflects all events. Data rows assume year 2026 (year not specified in assignment).
+Развитие до продакшена
+
+• Интеграции с Ozon и Wildberries: инкрементальный опрос API с курсорной пагинацией, соблюдением rate limits, ретраями (exponential backoff) и регулярной сверкой итогов с финансовыми отчётами площадок.
+• Идемпотентность и поздние корректировки: дедупликация по уникальному ID события маркетплейса, сохранение сырых версий ответов и автоматический пересчёт после ретроспективных корректировок комиссий/логистики.
+• Оптимизация отчёта с 40 секунд: анализ планов выполнения (EXPLAIN), композитные индексы по датам и товарам, профилирование узких мест, предагрегированные дневные витрины и инкрементальные снимки FIFO.
+• Стабильность релизов и защита данных: pytest + интеграционные тесты и проверка миграций в CI/CD, регулярные бэкапы с проверкой восстановления, безопасный откат и автоматическая сверка финансовых инвариантов.
+• Использование ИИ: применение LLM для ускорения написания кода и проработки вариантов архитектуры с обязательной независимой проверкой расчётов, граничных случаев и автотестов.
+• Приоритетные улучшения: явный учёт возвратов и сторно-операций, журнал аудита и ролевой доступ (RBAC), контроль полноты выгрузки из маркетплейсов, исторические снимки себестоимости и статусы заказов.
+
+Ограничения MVP
+
+• В прототипе отсутствуют реальные сетевые вызовы API Ozon/WB, контур возвратов, ролевая модель и версионирование корректировок.
+• Расчёты в демонстрационном наборе ведутся в целых рублях; для продакшена закладывается переход на Decimal (копейки) и мультивалютность.
+• При совпадении даты поступления и продажи в один день поступление учитывается раньше списания.
+• Фильтрация по периоду применяется к показателям продаж и прибыли; блок складских запасов всегда отражает актуальный остаток по всем операциям.
+• Для дат из ТЗ без указания года принят 2026 год.
