@@ -1,0 +1,95 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EXPIM Analytics</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,Arial;background:#f0f4fa;color:#1c2a44}.container{max-width:1600px;margin:auto;padding:10px 14px}header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}h1{font-size:20px;margin:0;color:#5042d8}h2{font-size:15px;margin:0 0 8px}button{border:0;border-radius:8px;padding:7px 12px;cursor:pointer;background:#5144da;color:white;font:inherit;font-weight:600}input,select{border:1px solid #cbd5e1;border-radius:8px;padding:6px;font:inherit;max-width:100%}label{display:block;font-size:11px;margin-bottom:2px}.filter{display:flex;align-items:end;gap:6px;flex-wrap:wrap}.filter .btn-apply{background:#2563eb}.filter .btn-apply:hover{background:#1d4ed8}.filter .btn-all{background:#059669}.filter .btn-all:hover{background:#047857}.filter .btn-reset{background:#dc2626}.filter .btn-reset:hover{background:#b91c1c}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:5px 0 7px}.card,section{border-radius:14px;background:#fff;padding:10px 12px;box-shadow:0 1px 6px #24385812;min-width:0}table{border-collapse:collapse;width:100%;font-size:11px}td,th{padding:6px 5px;text-align:left;border-bottom:1px solid #e5eaf3;white-space:nowrap}th{color:#69758c}.scroll{overflow:auto;min-height:0;flex:1}.hint{font-size:11px;color:#78839b}#status{min-height:14px;height:14px;line-height:14px;color:#059669;font-weight:600;font-size:11.5px;margin:2px 0}#status.err{color:#dc2626}
+.twocol{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(290px,.98fr);gap:8px;min-height:0;flex:1 1 auto;overflow:hidden}.left-stack{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-width:0;min-height:0}.tablebox,.operationsbox{min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:9px 11px}.tablebox td{vertical-align:top}.tablebox tr:last-child td{background:#f1f2ff;font-weight:600}
+.operationsbox .btnrow{display:flex;gap:7px;margin:0 0 7px;flex:0 0 auto}.operationsbox .btnrow button{flex:1;background:#e5e9f8;color:#36476b;padding:6px 10px;font-size:12px}.operationsbox .btnrow button.active-operation{background:#5144da;color:white}
+.operationsbox #entry{display:block;margin:0;flex:0 0 auto}.operationsbox .operation-table{table-layout:fixed;width:100%;border-collapse:collapse}.operation-table th{width:42%;background:#f4f6fc;color:#50627c;text-align:left;font-size:11.5px;font-weight:500;white-space:normal;padding:5px 7px}.operation-table td{width:58%;padding:3.5px 6px}.operationsbox .operation-table input,.operationsbox .operation-table select{width:100%;font-size:12px;padding:4.5px 7px;min-width:0}.operationsbox #entry button.submit-operation{width:100%;display:block;margin-top:7px;padding:8px 12px;font-weight:700;font-size:13px;border-radius:8px}
+.operationsbox .golden-rules{border:1px solid #dce2f5;border-left:3px solid #5144da;background:#f7f8ff;border-radius:10px;padding:8px 10px;margin-top:auto;flex:0 1 auto;overflow:auto;min-height:0;color:#3e4a67;font-size:10.5px;line-height:1.33}.golden-rules h3{font-size:12px;color:#332c92;margin:0 0 5px}.golden-rules p{margin:0 0 4px}.golden-rules p:last-child{margin-bottom:0}
+@media(min-width:781px){html,body{height:100%;overflow:hidden}.container{height:100dvh;min-height:0;display:flex;flex-direction:column;padding:6px 12px 6px}.container>header{flex:0 0 auto;padding:0;margin:0;align-items:center;gap:6px}.cards{flex:0 0 auto}#analytics table{width:100%;font-variant-numeric:tabular-nums}#analytics td:last-child,#analytics th:last-child{position:sticky;right:0;z-index:1;background:#eaf7f0;color:#176b49;font-weight:750;box-shadow:-2px 0 5px #4052671c;text-align:center}#analytics th:last-child{z-index:2}}
+@media(max-width:780px){html,body{overflow:auto}.twocol{display:block;height:auto}.left-stack{display:block}.tablebox,.operationsbox{height:auto;margin-bottom:10px}.tablebox .scroll{max-height:260px}.operationsbox .golden-rules{margin-top:12px}}@media(max-width:500px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards .card{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;border:1px solid transparent;padding:9px 14px 10px;box-shadow:0 2px 3px #1c2a4312,0 9px 20px #1c2a431c,inset 0 1px 0 #ffffffbb;transition:transform .18s ease,box-shadow .18s ease}.cards .card::before{content:"";position:absolute;top:0;bottom:0;left:0;width:6px;border-radius:16px 0 0 16px;background:var(--accent)}.cards .card::after{content:"";position:absolute;right:-12px;top:-25px;width:96px;height:96px;border:18px solid var(--ring);border-radius:50%;opacity:.70;pointer-events:none}.cards .card:nth-child(1){--accent:#10a77a;--ring:#c4f1e5;background:#e4f8f0;border-color:#b2e9d2;color:#125541}.cards .card:nth-child(2){--accent:#4f65e8;--ring:#cdd6ff;background:#e9edff;border-color:#becaff;color:#253a94}.cards .card:nth-child(3){--accent:#ed9a1e;--ring:#ffe4b3;background:#fff1d9;border-color:#fbd79c;color:#865015}.cards .card:nth-child(4){--accent:#9460db;--ring:#e7d5ff;background:#f2eaff;border-color:#ddc7fb;color:#63318d}.cards .card small{position:relative;z-index:1;color:inherit;opacity:.85;font-size:11.5px;letter-spacing:.1px}.cards .card strong{position:relative;z-index:1;color:inherit;font-weight:800;font-size:clamp(18px,2vw,25px);line-height:1.15;margin:3px 0 4px;font-variant-numeric:tabular-nums}.cards .card small:last-child{font-size:10px;opacity:.76}.cards .card:hover{transform:translateY(-2px);box-shadow:0 4px 5px #1c2a4316,0 13px 25px #1c2a432b,inset 0 1px 0 #ffffffcc}
+</style></head><body><div class="container"><header><div><h1>EXPIM Analytics</h1><span class="hint">Финансовая аналитика • FIFO</span></div><div class="filter"><div><label for="start">С</label><input type="date" id="start"></div><div><label for="end">По</label><input type="date" id="end"></div><button type="button" id="apply" class="btn-apply">Применить</button><button type="button" id="allPeriod" class="btn-all">Весь период</button><button type="button" id="resetSpec" class="btn-reset">Сброс к ТЗ</button></div></header><div id="status" role="status" aria-live="polite"></div><div class="cards" id="cards"></div>
+<div class="twocol"><div class="left-stack"><section class="tablebox"><h2>Продажи: товары и маркетплейсы</h2><div id="analytics" class="scroll"></div></section><section class="tablebox"><h2>Таблица FIFO-анализа</h2><div id="stockfifo" class="scroll"></div></section></div><section class="operationsbox"><h2>Новая операция</h2><div class="btnrow"><button type="button" id="receipt">Приход</button><button type="button" id="sale">Продажа</button></div><form id="entry"></form><aside class="golden-rules" aria-label="Формулы и правила расчёта"><h3>Формулы и золотые правила</h3><p><b>FIFO:</b> сначала списываем самые ранние партии. Себестоимость = Σ(количество × цена закупки партии).</p><p><b>Прибыль:</b> выручка − себестоимость FIFO − комиссии − логистика − реклама.</p><p><b>Маржинальность:</b> прибыль / выручка × 100%. Если выручка нулевая, показатель принимается за 0%.</p><p><b>Контроль:</b> нельзя продавать больше доступного остатка; отрицательные количества недопустимы.</p></aside></section></div></div><script>
+const $=id=>document.getElementById(id);
+const money=n=>Number(n).toLocaleString('ru-RU')+' ₽';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+let data,mode='receipt';
+function setStatus(msg,isErr=false){const s=$('status');s.textContent=msg;s.classList.toggle('err',isErr);}
+function renderForm(){
+  const options=(data?.products||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  const row=(label,html)=>`<tr><th scope="row">${label}</th><td>${html}</td></tr>`;
+  const inp=(name,type,value,min)=>`<input aria-label="${name}" name="${name}" type="${type}" value="${value}" ${min?'min="0" step="1"':''} required>`;
+  const dateInput=inp('day','date',new Date().toISOString().slice(0,10),false);
+  const productSelect=`<select name="product" aria-label="Товар">${options}</select>`;
+  let fields=row('Дата',dateInput)+row('Товар',productSelect)+row('Количество',inp('qty','number','1',true));
+  if(mode==='receipt'){
+    fields+=row('Цена закупки, ₽',inp('cost','number','0',true));
+  }else{
+    fields+=row('Маркетплейс','<select name="market"><option>Ozon</option><option>WB</option></select>')
+      +row('Цена продажи, ₽',inp('price','number','0',true))
+      +row('Комиссия, ₽',inp('commission','number','0',true))
+      +row('Логистика, ₽',inp('logistics','number','0',true))
+      +row('Реклама, ₽',inp('ads','number','0',true));
+  }
+  $('entry').innerHTML=`<table class="operation-table"><tbody>${fields}</tbody></table><button class="submit-operation" type="submit">Оформить</button>`;
+  $('receipt').classList.toggle('active-operation',mode==='receipt');
+  $('sale').classList.toggle('active-operation',mode==='sale');
+}
+async function reload(msg=''){
+  try{
+    let params=new URLSearchParams({start:$('start').value,end:$('end').value||'9999'});
+    const res=await fetch('/api/report?'+params);
+    const j=await res.json();
+    if(!res.ok)throw Error(j.detail||'Ошибка');
+    data=j;
+    const t=j.totals;
+    $('cards').innerHTML=[
+      ['Прибыль',money(t.profit),'Маржа: '+t.margin+'%'],
+      ['Выручка',money(t.revenue),'Себестоимость: '+money(t.cogs)],
+      ['Расходы',money(t.expenses),'Комиссии, логистика, реклама'],
+      ['Товарные запасы',money(j.inventory.reduce((a,v)=>a+v.value,0)),'На складе: '+j.inventory.reduce((a,v)=>a+v.qty,0)+' шт.']
+    ].map(([title,value,sub])=>`<div class="card"><small>${title}</small><strong>${value}</strong><small>${sub}</small></div>`).join('');
+    $('analytics').innerHTML=table(
+      ['Дата','Площадка','Товар','Шт.','Выручка','Себест.','Расходы','Прибыль','Остаток'],
+      j.sales.map(r=>[r.day,esc(r.market),esc(r.product),r.qty,money(r.revenue),money(r.cogs),money(r.expenses),money(r.profit),r.stock_after])
+    );
+    const fifoRows=j.sales.map(r=>[
+      esc(r.day),esc(r.product),esc(r.market),r.qty,money(r.revenue),
+      r.fifo.map(f=>'№'+f.receipt+': '+f.qty+' × '+money(f.cost)).join('\x3cbr\x3e'),
+      money(r.cogs),money(r.expenses),money(r.profit),
+      r.revenue?(100*r.profit/r.revenue).toFixed(2)+'%':'0%'
+    ]);
+    const t2=j.totals;
+    fifoRows.push(['\x3cb\x3eИтого\x3c/b\x3e','','','',`\x3cb\x3e${money(t2.revenue)}\x3c/b\x3e`,'',`\x3cb\x3e${money(t2.cogs)}\x3c/b\x3e`,money(t2.expenses),`\x3cb\x3e${money(t2.profit)}\x3c/b\x3e`,`\x3cb\x3e${t2.margin}%\x3c/b\x3e`]);
+    $('stockfifo').innerHTML=table(['Дата','Товар','МП','Шт.','Выручка','Расход партий FIFO','Себест.','Расходы','Прибыль','Маржа %'],fifoRows);
+    renderForm();
+    setStatus(msg,false);
+  }catch(e){
+    setStatus(e.message||'Ошибка загрузки',true);
+  }
+}
+$('apply').addEventListener('click',()=>reload('Фильтр применён'));
+$('allPeriod').addEventListener('click',()=>{$('start').value='';$('end').value='';reload('Показаны данные за весь период');});
+$('resetSpec').addEventListener('click',async()=>{
+  try{
+    const r=await fetch('/api/reset',{method:'POST'});
+    if(!r.ok)throw Error('Ошибка сброса');
+    $('start').value='';$('end').value='';
+    await reload('Данные сброшены к эталонным значениям из ТЗ');
+  }catch(e){setStatus(e.message,true);}
+});
+$('receipt').addEventListener('click',()=>{mode='receipt';renderForm();});
+$('sale').addEventListener('click',()=>{mode='sale';renderForm();});
+$('entry').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const v=Object.fromEntries(new FormData(ev.currentTarget));
+  for(const name of ['qty','cost','price','commission','logistics','ads'])if(name in v)v[name]=Number(v[name]);
+  try{
+    const res=await fetch(mode==='receipt'?'/api/receipts':'/api/sales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});
+    const response=await res.json();
+    if(!res.ok)throw Error(typeof response.detail==='string'?response.detail:JSON.stringify(response.detail));
+    await reload('Операция сохранена');
+  }catch(e){setStatus(e.message,true);}
+});
+reload();
+</script></body></html>
