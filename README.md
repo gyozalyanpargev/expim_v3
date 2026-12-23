@@ -10,17 +10,16 @@ EXPIM Analytics — Одноэкранный дашборд (Executive Single-Sc
 
 Быстрый локальный запуск
 
-1. Установите зависимости:bash
+1. Установите зависимости:
 python -m pip install -r requirements.txt
 Используйте код с осторожностью.
 (Если запускаете без requirements.txt, достаточно: python -m pip install fastapi uvicorn pydantic pytest httpx).
-2. Запустите сервер:bash
+2. Запустите сервер:
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
-Используйте код с осторожностью.
 3. Откройте в браузере:
 http://127.0.0.1:8080
 При первом запуске автоматически создаётся база expim.db с эталонными данными из ТЗ.
 
 Запуск автотестов
 python -m pytest -v
-Используйте код с осторожностью.
+
