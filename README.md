@@ -1,18 +1,26 @@
-# EXPIM Analytics, отдельный проект с нуля
+EXPIM Analytics — Одноэкранный дашборд (Executive Single-Screen UI)
 
-Prototyping task: financial analytics with FIFO, purchases, sales, expenses, filters and working UI. Unrelated to CheckStock.
+Вариант интерфейса системы управленческой аналитики и партионного учёта (FIFO) для маркетплейсов Ozon и Wildberries, спроектированный в формате единого рабочего экрана без переключения вкладок.
 
-## Windows 11 / PowerShell
+Особенности этого UI-варианта
 
-```powershell
-cd expim_new_project
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
-Then open http://127.0.0.1:8000 . SQLite is initialized automatically with the assignment's example data. Tests:
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-```
+• Всё на одном экране (100dvh): ключевые KPI-карточки, сводка продаж с живым остатком по каждой строке, таблица партионных списаний FIFO и панель добавления новых операций доступны одновременно.
+• Быстрое управление: фильтрация по произвольному периоду, возврат ко всему периоду и сброс базы к эталонным значениям из ТЗ в один клик.
+• Прозрачность расчётов: прямо в интерфейсе закреплены формулы расчёта FIFO, прибыли, маржинальности и контроля остатков.
 
-Initial demo data dates are taken as 2026-12-01 etc. because the source did not specify year. Expenses mapped to their example sales. For schema and limitations see architecture.md; SQL example in report.sql.
+Быстрый локальный запуск
+
+1. Установите зависимости:bash
+python -m pip install -r requirements.txt
+Используйте код с осторожностью.
+(Если запускаете без requirements.txt, достаточно: python -m pip install fastapi uvicorn pydantic pytest httpx).
+2. Запустите сервер:bash
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
+Используйте код с осторожностью.
+3. Откройте в браузере:
+http://127.0.0.1:8080
+При первом запуске автоматически создаётся база expim.db с эталонными данными из ТЗ.
+
+Запуск автотестов
+python -m pytest -v
+Используйте код с осторожностью.
