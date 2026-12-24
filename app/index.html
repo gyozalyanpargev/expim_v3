@@ -16,10 +16,11 @@ const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').jo
 let data,mode='receipt';
 function setStatus(msg,isErr=false){const s=$('status');s.textContent=msg;s.classList.toggle('err',isErr);}
 function renderForm(){
+  const draft=[...new FormData($('entry'))];
   const options=(data?.products||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
   const row=(label,html)=>`<tr><th scope="row">${label}</th><td>${html}</td></tr>`;
   const inp=(name,type,value,min)=>`<input aria-label="${name}" name="${name}" type="${type}" value="${value}" ${min?'min="0" step="1"':''} required>`;
-  const dateInput=inp('day','date',new Date().toISOString().slice(0,10),false);
+  const dateInput=inp('day','date',new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),false);
   const productSelect=`<select name="product" aria-label="Товар">${options}</select>`;
   let fields=row('Дата',dateInput)+row('Товар',productSelect)+row('Количество',inp('qty','number','1',true));
   if(mode==='receipt'){
@@ -32,6 +33,7 @@ function renderForm(){
       +row('Реклама, ₽',inp('ads','number','0',true));
   }
   $('entry').innerHTML=`<table class="operation-table"><tbody>${fields}</tbody></table><button class="submit-operation" type="submit">Оформить</button>`;
+  for(const [name,value] of draft){const el=$('entry').elements[name];if(el)el.value=value;}
   $('receipt').classList.toggle('active-operation',mode==='receipt');
   $('sale').classList.toggle('active-operation',mode==='sale');
 }
@@ -71,6 +73,7 @@ async function reload(msg=''){
 $('apply').addEventListener('click',()=>reload('Фильтр применён'));
 $('allPeriod').addEventListener('click',()=>{$('start').value='';$('end').value='';reload('Показаны данные за весь период');});
 $('resetSpec').addEventListener('click',async()=>{
+  if(!confirm('Все приходы, продажи и товары будут удалены и заменены данными из ТЗ. Продолжить?'))return;
   try{
     const r=await fetch('/api/reset',{method:'POST'});
     if(!r.ok)throw Error('Ошибка сброса');
@@ -88,6 +91,8 @@ $('entry').addEventListener('submit',async ev=>{
     const res=await fetch(mode==='receipt'?'/api/receipts':'/api/sales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});
     const response=await res.json();
     if(!res.ok)throw Error(typeof response.detail==='string'?response.detail:JSON.stringify(response.detail));
+    $('entry').innerHTML='';
+    renderForm();
     await reload('Операция сохранена');
   }catch(e){setStatus(e.message,true);}
 });
