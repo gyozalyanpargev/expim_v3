@@ -1,5 +1,5 @@
 import pytest
-from app.logic import connect,setup,report,add
+from app.logic import connect,setup,report,add,reset_spec
 @pytest.fixture
 def c(tmp_path):
     p=tmp_path/'test.db';setup(p)
@@ -21,3 +21,8 @@ def test_oversell(c):
 def test_backdated_fifo(c):
     add(c,'receipt',dict(day='2026-12-02',product='A',qty=1,cost=500))
     assert report(c)['sales'][0]['cogs']==1300
+
+def test_reset_with_marketplace_ids(c):
+    c.execute("INSERT INTO marketplace_ids VALUES('Ozon','sku-1','A')")
+    reset_spec(c)
+    assert report(c)['totals']['profit']==1610
