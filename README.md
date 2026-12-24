@@ -12,7 +12,6 @@ EXPIM Analytics — Одноэкранный дашборд (Executive Single-Sc
 
 1. Установите зависимости:
 python -m pip install -r requirements.txt
-Используйте код с осторожностью.
 (Если запускаете без requirements.txt, достаточно: python -m pip install fastapi uvicorn pydantic pytest httpx).
 2. Запустите сервер:
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
