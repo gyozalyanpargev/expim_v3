@@ -1,14 +1,20 @@
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 
 DB = Path(__file__).resolve().parent.parent / 'expim.db'
 
 
+@contextmanager
 def connect(path=DB):
     c = sqlite3.connect(str(path))
-    c.row_factory = sqlite3.Row
-    c.execute('PRAGMA foreign_keys=ON')
-    return c
+    try:
+        c.row_factory = sqlite3.Row
+        c.execute('PRAGMA foreign_keys=ON')
+        with c:  # commit или rollback
+            yield c
+    finally:
+        c.close()
 
 
 def seed_spec(c):
@@ -45,6 +51,7 @@ def reset_spec(c):
     with c:
         c.execute('DELETE FROM sales')
         c.execute('DELETE FROM receipts')
+        c.execute('DELETE FROM marketplace_ids')
         c.execute('DELETE FROM products')
         seed_spec(c)
 
